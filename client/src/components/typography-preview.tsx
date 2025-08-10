@@ -1,10 +1,14 @@
 import type { FontPairing } from "@shared/schema";
+import { generateCSS, copyToClipboard, downloadFonts, downloadCSS } from "@/utils/font-utils";
+import { useToast } from "@/hooks/use-toast";
+import { Copy, Download, Heart, FileText } from "lucide-react";
 
 interface TypographyPreviewProps {
   pairing: FontPairing;
   headingText: string;
   subheadingText: string;
   bodyText: string;
+  onSavePairing: () => void;
 }
 
 const getFontClass = (fontName: string) => {
@@ -23,7 +27,49 @@ const getFontClass = (fontName: string) => {
   return fontMap[fontName] || "font-sans";
 };
 
-export default function TypographyPreview({ pairing, headingText, subheadingText, bodyText }: TypographyPreviewProps) {
+export default function TypographyPreview({ pairing, headingText, subheadingText, bodyText, onSavePairing }: TypographyPreviewProps) {
+  const { toast } = useToast();
+
+  const handleCopyCSS = async () => {
+    try {
+      const css = generateCSS(pairing);
+      await copyToClipboard(css);
+      toast({
+        title: "CSS Copied!",
+        description: "Font pairing CSS has been copied to your clipboard.",
+      });
+    } catch (error) {
+      toast({
+        title: "Copy Failed",
+        description: "Unable to copy CSS. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleDownloadFonts = () => {
+    downloadFonts(pairing);
+    toast({
+      title: "Fonts Opening",
+      description: "Google Fonts pages are opening in new tabs.",
+    });
+  };
+
+  const handleDownloadCSS = () => {
+    downloadCSS(pairing);
+    toast({
+      title: "CSS Downloaded",
+      description: "Font pairing CSS file has been downloaded.",
+    });
+  };
+
+  const handleSavePairing = () => {
+    onSavePairing();
+    toast({
+      title: "Pairing Saved!",
+      description: "This font pairing has been saved to your collection.",
+    });
+  };
 
   return (
     <section className="mb-16">
@@ -91,13 +137,32 @@ export default function TypographyPreview({ pairing, headingText, subheadingText
 
         {/* Font Actions */}
         <div className="flex flex-wrap gap-3 pt-6 border-t border-dark-tertiary">
-          <button className="px-4 py-2 bg-dark-quaternary hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <button 
+            onClick={handleCopyCSS}
+            className="flex items-center gap-2 px-4 py-2 bg-dark-quaternary hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <Copy className="w-4 h-4" />
             Copy CSS
           </button>
-          <button className="px-4 py-2 bg-dark-quaternary hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <button 
+            onClick={handleDownloadFonts}
+            className="flex items-center gap-2 px-4 py-2 bg-dark-quaternary hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <Download className="w-4 h-4" />
             Download Fonts
           </button>
-          <button className="px-4 py-2 bg-dark-quaternary hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <button 
+            onClick={handleDownloadCSS}
+            className="flex items-center gap-2 px-4 py-2 bg-dark-quaternary hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <FileText className="w-4 h-4" />
+            Download CSS
+          </button>
+          <button 
+            onClick={handleSavePairing}
+            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 rounded-lg text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <Heart className="w-4 h-4" />
             Save Pairing
           </button>
         </div>
