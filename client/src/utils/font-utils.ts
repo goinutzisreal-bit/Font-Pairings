@@ -49,6 +49,11 @@ export function downloadFonts(pairing: FontPairing): void {
   });
 }
 
+export function downloadSingleFont(fontName: string): void {
+  const googleFontsUrl = `https://fonts.google.com/specimen/${encodeURIComponent(fontName.replace(/\s+/g, '+'))}`;
+  window.open(googleFontsUrl, '_blank');
+}
+
 export function downloadCSS(pairing: FontPairing): void {
   const css = generateCSS(pairing);
   const blob = new Blob([css], { type: 'text/css' });

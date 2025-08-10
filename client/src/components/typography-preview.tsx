@@ -1,5 +1,5 @@
 import type { FontPairing } from "@shared/schema";
-import { generateCSS, copyToClipboard, downloadFonts, downloadCSS } from "@/utils/font-utils";
+import { generateCSS, copyToClipboard, downloadFonts, downloadCSS, downloadSingleFont } from "@/utils/font-utils";
 import { useToast } from "@/hooks/use-toast";
 import { Copy, Download, Heart, FileText } from "lucide-react";
 
@@ -71,6 +71,14 @@ export default function TypographyPreview({ pairing, headingText, subheadingText
     });
   };
 
+  const handleDownloadSingleFont = (fontName: string, fontType: string) => {
+    downloadSingleFont(fontName);
+    toast({
+      title: `${fontType} Font Opening`,
+      description: `Google Fonts page for ${fontName} is opening.`,
+    });
+  };
+
   return (
     <section className="mb-16">
       <div className="bg-dark-secondary rounded-2xl p-8 md:p-12 border border-dark-tertiary">
@@ -81,13 +89,22 @@ export default function TypographyPreview({ pairing, headingText, subheadingText
             <h3 className="text-sm font-medium text-gray-400 uppercase tracking-wide mb-2 sm:mb-0">
               Header Font
             </h3>
-            <div className="flex items-center space-x-2">
-              <span className="text-sm text-gray-500">
-                {pairing.heading.name}
-              </span>
-              <span className="px-2 py-1 bg-dark-quaternary text-xs rounded-full text-gray-400">
-                {pairing.heading.category}
-              </span>
+            <div className="flex items-center space-x-3">
+              <div className="flex items-center space-x-2">
+                <span className="text-sm text-gray-500">
+                  {pairing.heading.name}
+                </span>
+                <span className="px-2 py-1 bg-dark-quaternary text-xs rounded-full text-gray-400">
+                  {pairing.heading.category}
+                </span>
+              </div>
+              <button 
+                onClick={() => handleDownloadSingleFont(pairing.heading.name, 'Header')}
+                className="flex items-center gap-1 px-2 py-1 bg-dark-quaternary hover:bg-gray-600 rounded text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <Download className="w-3 h-3" />
+                Download
+              </button>
             </div>
           </div>
           <h1 className={`${getFontClass(pairing.heading.name)} text-4xl md:text-6xl font-bold text-white leading-tight`}>
@@ -101,13 +118,22 @@ export default function TypographyPreview({ pairing, headingText, subheadingText
             <h3 className="text-sm font-medium text-gray-400 uppercase tracking-wide mb-2 sm:mb-0">
               Subheading Font
             </h3>
-            <div className="flex items-center space-x-2">
-              <span className="text-sm text-gray-500">
-                {pairing.subheading.name}
-              </span>
-              <span className="px-2 py-1 bg-dark-quaternary text-xs rounded-full text-gray-400">
-                {pairing.subheading.category}
-              </span>
+            <div className="flex items-center space-x-3">
+              <div className="flex items-center space-x-2">
+                <span className="text-sm text-gray-500">
+                  {pairing.subheading.name}
+                </span>
+                <span className="px-2 py-1 bg-dark-quaternary text-xs rounded-full text-gray-400">
+                  {pairing.subheading.category}
+                </span>
+              </div>
+              <button 
+                onClick={() => handleDownloadSingleFont(pairing.subheading.name, 'Subheading')}
+                className="flex items-center gap-1 px-2 py-1 bg-dark-quaternary hover:bg-gray-600 rounded text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <Download className="w-3 h-3" />
+                Download
+              </button>
             </div>
           </div>
           <h2 className={`${getFontClass(pairing.subheading.name)} text-2xl md:text-3xl font-semibold text-gray-200 leading-relaxed`}>
@@ -121,13 +147,22 @@ export default function TypographyPreview({ pairing, headingText, subheadingText
             <h3 className="text-sm font-medium text-gray-400 uppercase tracking-wide mb-2 sm:mb-0">
               Body Font
             </h3>
-            <div className="flex items-center space-x-2">
-              <span className="text-sm text-gray-500">
-                {pairing.body.name}
-              </span>
-              <span className="px-2 py-1 bg-dark-quaternary text-xs rounded-full text-gray-400">
-                {pairing.body.category}
-              </span>
+            <div className="flex items-center space-x-3">
+              <div className="flex items-center space-x-2">
+                <span className="text-sm text-gray-500">
+                  {pairing.body.name}
+                </span>
+                <span className="px-2 py-1 bg-dark-quaternary text-xs rounded-full text-gray-400">
+                  {pairing.body.category}
+                </span>
+              </div>
+              <button 
+                onClick={() => handleDownloadSingleFont(pairing.body.name, 'Body')}
+                className="flex items-center gap-1 px-2 py-1 bg-dark-quaternary hover:bg-gray-600 rounded text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <Download className="w-3 h-3" />
+                Download
+              </button>
             </div>
           </div>
           <p className={`${getFontClass(pairing.body.name)} text-lg text-gray-300 leading-relaxed max-w-4xl`}>

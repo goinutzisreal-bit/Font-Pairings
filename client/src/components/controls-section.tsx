@@ -24,8 +24,8 @@ export default function ControlsSection({
         
         <div className="grid md:grid-cols-3 gap-6 mb-8">
           {/* Heading Text Input */}
-          <div>
-            <label htmlFor="headingText" className="block text-sm font-medium text-gray-300 mb-2">
+          <div className="flex flex-col">
+            <label htmlFor="headingText" className="block text-sm font-medium text-gray-300 mb-3">
               Heading Text
             </label>
             <input 
@@ -39,8 +39,8 @@ export default function ControlsSection({
           </div>
 
           {/* Subheading Text Input */}
-          <div>
-            <label htmlFor="subheadingText" className="block text-sm font-medium text-gray-300 mb-2">
+          <div className="flex flex-col">
+            <label htmlFor="subheadingText" className="block text-sm font-medium text-gray-300 mb-3">
               Subheading Text
             </label>
             <input 
@@ -54,8 +54,8 @@ export default function ControlsSection({
           </div>
 
           {/* Body Text Input */}
-          <div>
-            <label htmlFor="bodyText" className="block text-sm font-medium text-gray-300 mb-2">
+          <div className="flex flex-col">
+            <label htmlFor="bodyText" className="block text-sm font-medium text-gray-300 mb-3">
               Body Text
             </label>
             <textarea 
