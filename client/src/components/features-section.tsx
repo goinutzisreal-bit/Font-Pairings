@@ -4,7 +4,7 @@ export default function FeaturesSection() {
   return (
     <section className="mb-16">
       <div className="text-center mb-12">
-        <h3 className="text-3xl font-bold mb-4">Why Choose FontPair?</h3>
+        <h3 className="text-3xl font-bold mb-4">Why Choose FontPairer?</h3>
         <p className="text-gray-400 text-lg max-w-2xl mx-auto">
           Professional typography combinations backed by design principles and AI-powered suggestions.
         </p>

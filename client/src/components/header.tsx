@@ -8,7 +8,7 @@ export default function Header() {
               <span className="text-white font-bold text-sm">FP</span>
             </div>
             <h1 className="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
-              FontPair
+              FontPairer
             </h1>
           </div>
           <nav className="hidden md:flex space-x-6">

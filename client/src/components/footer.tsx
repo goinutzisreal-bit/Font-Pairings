@@ -8,7 +8,7 @@ export default function Footer() {
               <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-sm">FP</span>
               </div>
-              <span className="text-xl font-bold">FontPair</span>
+              <span className="text-xl font-bold">FontPairer</span>
             </div>
             <p className="text-gray-400 max-w-md leading-relaxed">
               Making beautiful typography accessible to everyone. Create stunning font combinations for your next design project.
@@ -16,7 +16,7 @@ export default function Footer() {
             <div className="mt-6">
               <h4 className="font-semibold mb-3">Keep in touch</h4>
               <p className="text-sm text-gray-500">
-                News related to FontPair and typography trends, a few times a year.
+                News related to FontPairer and typography trends, a few times a year.
               </p>
             </div>
           </div>
@@ -44,7 +44,7 @@ export default function Footer() {
         
         <div className="border-t border-dark-tertiary mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-gray-500 text-sm mb-4 md:mb-0">
-            © 2024 FontPair. All rights reserved.
+            © 2024 FontPairer. All rights reserved.
           </p>
           <div className="flex space-x-6 text-sm text-gray-500">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>

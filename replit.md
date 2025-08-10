@@ -1,8 +1,8 @@
-# FontPair - Typography Combination Generator
+# FontPairer - Typography Combination Generator
 
 ## Overview
 
-FontPair is a web application that helps users discover and generate beautiful typography combinations using AI-powered font pairing. The application provides a curated collection of font pairings with real-time preview capabilities, allowing users to see how different font combinations work together for headings, subheadings, and body text. Built as a full-stack application, it features a React frontend with a modern dark theme and an Express backend serving font pairing data.
+FontPairer is a web application that helps users discover and generate beautiful typography combinations using AI-powered font pairing. The application provides a curated collection of font pairings with real-time preview capabilities, allowing users to see how different font combinations work together for headings, subheadings, and body text. Built as a full-stack application, it features a React frontend with a modern dark theme and an Express backend serving font pairing data.
 
 ## User Preferences
 
