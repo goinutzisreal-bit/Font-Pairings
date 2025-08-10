@@ -2,7 +2,9 @@ import type { FontPairing } from "@shared/schema";
 
 interface TypographyPreviewProps {
   pairing: FontPairing;
-  customText: string;
+  headingText: string;
+  subheadingText: string;
+  bodyText: string;
 }
 
 const getFontClass = (fontName: string) => {
@@ -21,14 +23,7 @@ const getFontClass = (fontName: string) => {
   return fontMap[fontName] || "font-sans";
 };
 
-export default function TypographyPreview({ pairing, customText }: TypographyPreviewProps) {
-  const headingText = customText.split(' ').slice(0, 5).join(' ');
-  const subheadingText = customText.length > 30 ? 
-    customText.substring(30) + ' with elegant grace' : 
-    'over the lazy dog with elegant grace';
-  const bodyText = customText.length > 50 ? 
-    customText : 
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.';
+export default function TypographyPreview({ pairing, headingText, subheadingText, bodyText }: TypographyPreviewProps) {
 
   return (
     <section className="mb-16">

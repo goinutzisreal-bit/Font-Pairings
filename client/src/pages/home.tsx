@@ -10,7 +10,9 @@ import { useQuery } from "@tanstack/react-query";
 import type { FontPairing } from "@shared/schema";
 
 export default function Home() {
-  const [customText, setCustomText] = useState("The quick brown fox jumps over the lazy dog");
+  const [headingText, setHeadingText] = useState("The quick brown fox");
+  const [subheadingText, setSubheadingText] = useState("jumps over the lazy dog");
+  const [bodyText, setBodyText] = useState("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.");
   const [currentPairing, setCurrentPairing] = useState<FontPairing | null>(null);
 
   const { data: allPairings } = useQuery<FontPairing[]>({
@@ -46,14 +48,20 @@ export default function Home() {
       <main className="max-w-6xl mx-auto px-6 py-12">
         <HeroSection />
         <ControlsSection 
-          customText={customText}
-          onTextChange={setCustomText}
+          headingText={headingText}
+          subheadingText={subheadingText}
+          bodyText={bodyText}
+          onHeadingChange={setHeadingText}
+          onSubheadingChange={setSubheadingText}
+          onBodyChange={setBodyText}
           onGenerate={handleGenerate}
         />
         {currentPairing && (
           <TypographyPreview 
             pairing={currentPairing}
-            customText={customText}
+            headingText={headingText}
+            subheadingText={subheadingText}
+            bodyText={bodyText}
           />
         )}
         <FontSuggestions 
