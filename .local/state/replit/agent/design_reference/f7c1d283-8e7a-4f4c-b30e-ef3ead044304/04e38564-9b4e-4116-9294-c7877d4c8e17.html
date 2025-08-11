@@ -1,0 +1,553 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FontPair - Beautiful Typography Combinations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600&family=Lora:wght@400;600&family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600&family=Roboto:wght@300;400;500&family=Merriweather:wght@400;700&family=Oswald:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'playfair': ['Playfair Display', 'serif'],
+                        'source': ['Source Sans Pro', 'sans-serif'],
+                        'lora': ['Lora', 'serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'opensans': ['Open Sans', 'sans-serif'],
+                        'roboto': ['Roboto', 'sans-serif'],
+                        'merriweather': ['Merriweather', 'serif'],
+                        'oswald': ['Oswald', 'sans-serif'],
+                        'poppins': ['Poppins', 'sans-serif']
+                    },
+                    colors: {
+                        'dark-primary': '#0F0F0F',
+                        'dark-secondary': '#1A1A1A',
+                        'dark-tertiary': '#2A2A2A',
+                        'dark-quaternary': '#3A3A3A'
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-dark-primary text-white font-inter">
+    <!-- @COMPONENT: Header -->
+    <header class="border-b border-dark-tertiary">
+        <div class="max-w-6xl mx-auto px-6 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">FP</span>
+                    </div>
+                    <h1 class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                        FontPair
+                    </h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">About</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Gallery</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Blog</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: MainContent -->
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        <!-- Hero Section -->
+        <!-- @COMPONENT: HeroSection -->
+        <section class="text-center mb-16">
+            <h2 class="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent leading-tight">
+                Font pairing made simple
+            </h2>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                Generate beautiful typography combinations with AI-powered font pairing. 
+                Perfect for web design, branding, and creative projects.
+            </p>
+        </section>
+        <!-- @END_COMPONENT: HeroSection -->
+
+        <!-- Controls Section -->
+        <!-- @COMPONENT: ControlsSection -->
+        <section class="mb-12">
+            <div class="flex flex-col lg:flex-row items-center gap-6 max-w-4xl mx-auto">
+                <!-- Custom Text Input -->
+                <div class="flex-1 w-full">
+                    <label for="customText" class="block text-sm font-medium text-gray-300 mb-2">
+                        Custom preview text
+                    </label>
+                    <input 
+                        type="text" 
+                        id="customText" 
+                        data-bind="previewText"
+                        class="w-full px-4 py-3 bg-dark-secondary border border-dark-quaternary rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                        placeholder="The quick brown fox jumps over the lazy dog"
+                        data-mock="true"
+                    />
+                </div>
+                
+                <!-- Generate Button -->
+                <div class="lg:mt-7">
+                    <button 
+                        id="generateBtn"
+                        data-event="click:generateNewPairing"
+                        class="px-8 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 rounded-lg font-semibold transition-all transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-dark-primary"
+                    >
+                        Generate
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: ControlsSection -->
+
+        <!-- Typography Preview Section -->
+        <!-- @COMPONENT: TypographyPreview -->
+        <section class="mb-16">
+            <!-- @STATE: currentFontPairing = { heading: 'Playfair Display', subheading: 'Source Sans Pro', body: 'Open Sans' } -->
+            <div class="bg-dark-secondary rounded-2xl p-8 md:p-12 border border-dark-tertiary">
+                
+                <!-- Header Typography -->
+                <div class="mb-8 pb-6 border-b border-dark-tertiary">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+                        <h3 class="text-sm font-medium text-gray-400 uppercase tracking-wide mb-2 sm:mb-0">
+                            Header Font
+                        </h3>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm text-gray-500" data-bind="currentFontPairing.heading" data-mock="true">
+                                Playfair Display
+                            </span>
+                            <span class="px-2 py-1 bg-dark-quaternary text-xs rounded-full text-gray-400">
+                                Serif
+                            </span>
+                        </div>
+                    </div>
+                    <h1 class="font-playfair text-4xl md:text-6xl font-bold text-white leading-tight" 
+                        data-bind="previewText" 
+                        data-mock="true">
+                        The quick brown fox jumps
+                    </h1>
+                </div>
+
+                <!-- Subheading Typography -->
+                <div class="mb-8 pb-6 border-b border-dark-tertiary">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+                        <h3 class="text-sm font-medium text-gray-400 uppercase tracking-wide mb-2 sm:mb-0">
+                            Subheading Font
+                        </h3>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm text-gray-500" data-bind="currentFontPairing.subheading" data-mock="true">
+                                Source Sans Pro
+                            </span>
+                            <span class="px-2 py-1 bg-dark-quaternary text-xs rounded-full text-gray-400">
+                                Sans Serif
+                            </span>
+                        </div>
+                    </div>
+                    <h2 class="font-source text-2xl md:text-3xl font-semibold text-gray-200 leading-relaxed" 
+                        data-bind="previewText" 
+                        data-mock="true">
+                        over the lazy dog with elegant grace
+                    </h2>
+                </div>
+
+                <!-- Body Typography -->
+                <div class="mb-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+                        <h3 class="text-sm font-medium text-gray-400 uppercase tracking-wide mb-2 sm:mb-0">
+                            Body Font
+                        </h3>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm text-gray-500" data-bind="currentFontPairing.body" data-mock="true">
+                                Open Sans
+                            </span>
+                            <span class="px-2 py-1 bg-dark-quaternary text-xs rounded-full text-gray-400">
+                                Sans Serif
+                            </span>
+                        </div>
+                    </div>
+                    <p class="font-opensans text-lg text-gray-300 leading-relaxed max-w-4xl" 
+                       data-bind="previewText" 
+                       data-mock="true">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                    </p>
+                </div>
+
+                <!-- Font Actions -->
+                <div class="flex flex-wrap gap-3 pt-6 border-t border-dark-tertiary">
+                    <button class="px-4 py-2 bg-dark-quaternary hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        Copy CSS
+                    </button>
+                    <button class="px-4 py-2 bg-dark-quaternary hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        Download Fonts
+                    </button>
+                    <button class="px-4 py-2 bg-dark-quaternary hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        Save Pairing
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: TypographyPreview -->
+
+        <!-- Font Suggestions -->
+        <!-- @COMPONENT: FontSuggestions -->
+        <section class="mb-16">
+            <h3 class="text-2xl font-bold mb-8 text-center">Popular Font Combinations</h3>
+            
+            <!-- @MAP: popularPairings.map(pairing => ( -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Pairing Card 1 -->
+                <div class="bg-dark-secondary rounded-xl p-6 border border-dark-tertiary hover:border-indigo-500 transition-all cursor-pointer group">
+                    <div class="mb-4">
+                        <h4 class="font-montserrat text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors">
+                            Elegant Design
+                        </h4>
+                        <p class="font-lora text-base text-gray-300 mt-2">
+                            Perfect for luxury brands and editorial content with sophisticated appeal.
+                        </p>
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-500">
+                        <span>Montserrat + Lora</span>
+                        <span>Sans + Serif</span>
+                    </div>
+                </div>
+
+                <!-- Pairing Card 2 -->
+                <div class="bg-dark-secondary rounded-xl p-6 border border-dark-tertiary hover:border-indigo-500 transition-all cursor-pointer group">
+                    <div class="mb-4">
+                        <h4 class="font-oswald text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors">
+                            MODERN TECH
+                        </h4>
+                        <p class="font-roboto text-base text-gray-300 mt-2">
+                            Clean and minimal approach ideal for technology companies and startups.
+                        </p>
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-500">
+                        <span>Oswald + Roboto</span>
+                        <span>Display + Sans</span>
+                    </div>
+                </div>
+
+                <!-- Pairing Card 3 -->
+                <div class="bg-dark-secondary rounded-xl p-6 border border-dark-tertiary hover:border-indigo-500 transition-all cursor-pointer group">
+                    <div class="mb-4">
+                        <h4 class="font-playfair text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors">
+                            Classic Editorial
+                        </h4>
+                        <p class="font-opensans text-base text-gray-300 mt-2">
+                            Timeless combination for magazines, blogs, and content-heavy websites.
+                        </p>
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-500">
+                        <span>Playfair + Open Sans</span>
+                        <span>Serif + Sans</span>
+                    </div>
+                </div>
+
+                <!-- Pairing Card 4 -->
+                <div class="bg-dark-secondary rounded-xl p-6 border border-dark-tertiary hover:border-indigo-500 transition-all cursor-pointer group">
+                    <div class="mb-4">
+                        <h4 class="font-poppins text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors">
+                            Friendly Modern
+                        </h4>
+                        <p class="font-opensans text-base text-gray-300 mt-2">
+                            Approachable and contemporary style perfect for apps and digital products.
+                        </p>
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-500">
+                        <span>Poppins + Open Sans</span>
+                        <span>Sans + Sans</span>
+                    </div>
+                </div>
+
+                <!-- Pairing Card 5 -->
+                <div class="bg-dark-secondary rounded-xl p-6 border border-dark-tertiary hover:border-indigo-500 transition-all cursor-pointer group">
+                    <div class="mb-4">
+                        <h4 class="font-merriweather text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors">
+                            Traditional Authority
+                        </h4>
+                        <p class="font-source text-base text-gray-300 mt-2">
+                            Professional and trustworthy appearance for corporate and financial sectors.
+                        </p>
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-500">
+                        <span>Merriweather + Source Sans</span>
+                        <span>Serif + Sans</span>
+                    </div>
+                </div>
+
+                <!-- Pairing Card 6 -->
+                <div class="bg-dark-secondary rounded-xl p-6 border border-dark-tertiary hover:border-indigo-500 transition-all cursor-pointer group">
+                    <div class="mb-4">
+                        <h4 class="font-inter text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors">
+                            Clean Minimal
+                        </h4>
+                        <p class="font-inter text-base text-gray-300 mt-2">
+                            Ultra-clean and readable design perfect for interfaces and documentation.
+                        </p>
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-500">
+                        <span>Inter System</span>
+                        <span>Sans Family</span>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </section>
+        <!-- @END_COMPONENT: FontSuggestions -->
+
+        <!-- Features Section -->
+        <!-- @COMPONENT: FeaturesSection -->
+        <section class="mb-16">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold mb-4">Why Choose FontPair?</h3>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Professional typography combinations backed by design principles and AI-powered suggestions.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-3">AI-Powered</h4>
+                    <p class="text-gray-400">
+                        Machine learning algorithms analyze thousands of successful font combinations to suggest perfect pairings.
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-3">Real-time Preview</h4>
+                    <p class="text-gray-400">
+                        See exactly how your font combinations will look with custom text in a realistic layout preview.
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-3">Export Ready</h4>
+                    <p class="text-gray-400">
+                        Get CSS code, download links, and implementation guides for seamless integration into your projects.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: FeaturesSection -->
+    </main>
+    <!-- @END_COMPONENT: MainContent -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="border-t border-dark-tertiary mt-20">
+        <div class="max-w-6xl mx-auto px-6 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">FP</span>
+                        </div>
+                        <span class="text-xl font-bold">FontPair</span>
+                    </div>
+                    <p class="text-gray-400 max-w-md leading-relaxed">
+                        Making beautiful typography accessible to everyone. Create stunning font combinations for your next design project.
+                    </p>
+                    <div class="mt-6">
+                        <h4 class="font-semibold mb-3">Keep in touch</h4>
+                        <p class="text-sm text-gray-500">
+                            News related to FontPair and typography trends, a few times a year.
+                        </p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Font Generator</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Popular Pairings</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Typography Guide</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">API Access</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Design Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Font Library</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Tutorials</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-dark-tertiary mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">
+                    © 2024 FontPair. All rights reserved.
+                </p>
+                <div class="flex space-x-6 text-sm text-gray-500">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition-colors">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        (function() {
+            // Font pairings data
+            const fontPairings = [
+                {
+                    heading: { name: 'Playfair Display', family: 'font-playfair', category: 'Serif' },
+                    subheading: { name: 'Source Sans Pro', family: 'font-source', category: 'Sans Serif' },
+                    body: { name: 'Open Sans', family: 'font-opensans', category: 'Sans Serif' }
+                },
+                {
+                    heading: { name: 'Montserrat', family: 'font-montserrat', category: 'Sans Serif' },
+                    subheading: { name: 'Lora', family: 'font-lora', category: 'Serif' },
+                    body: { name: 'Open Sans', family: 'font-opensans', category: 'Sans Serif' }
+                },
+                {
+                    heading: { name: 'Oswald', family: 'font-oswald', category: 'Display' },
+                    subheading: { name: 'Roboto', family: 'font-roboto', category: 'Sans Serif' },
+                    body: { name: 'Source Sans Pro', family: 'font-source', category: 'Sans Serif' }
+                },
+                {
+                    heading: { name: 'Merriweather', family: 'font-merriweather', category: 'Serif' },
+                    subheading: { name: 'Source Sans Pro', family: 'font-source', category: 'Sans Serif' },
+                    body: { name: 'Open Sans', family: 'font-opensans', category: 'Sans Serif' }
+                },
+                {
+                    heading: { name: 'Poppins', family: 'font-poppins', category: 'Sans Serif' },
+                    subheading: { name: 'Open Sans', family: 'font-opensans', category: 'Sans Serif' },
+                    body: { name: 'Roboto', family: 'font-roboto', category: 'Sans Serif' }
+                }
+            ];
+
+            let currentPairingIndex = 0;
+            let currentPreviewText = 'The quick brown fox jumps over the lazy dog';
+
+            // DOM elements
+            const customTextInput = document.getElementById('customText');
+            const generateBtn = document.getElementById('generateBtn');
+            const headerElement = document.querySelector('[data-bind="previewText"]');
+
+            // Initialize
+            function init() {
+                // Set initial preview text
+                customTextInput.value = currentPreviewText;
+                updatePreview();
+                
+                // Event listeners
+                customTextInput.addEventListener('input', handleTextInput);
+                generateBtn.addEventListener('click', handleGenerate);
+
+                // Handle suggestion card clicks
+                document.querySelectorAll('.bg-dark-secondary.rounded-xl.p-6').forEach((card, index) => {
+                    if (index < fontPairings.length) {
+                        card.addEventListener('click', () => {
+                            currentPairingIndex = index;
+                            updateFontPairing();
+                        });
+                    }
+                });
+            }
+
+            function handleTextInput(e) {
+                currentPreviewText = e.target.value || 'The quick brown fox jumps over the lazy dog';
+                updatePreviewText();
+            }
+
+            function handleGenerate() {
+                // TODO: Implement AI-powered font pairing generation
+                currentPairingIndex = (currentPairingIndex + 1) % fontPairings.length;
+                updateFontPairing();
+                
+                // Add some visual feedback
+                generateBtn.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    generateBtn.style.transform = 'scale(1)';
+                }, 150);
+            }
+
+            function updateFontPairing() {
+                const pairing = fontPairings[currentPairingIndex];
+                
+                // Update font classes
+                const headerText = document.querySelector('.font-playfair');
+                const subheaderText = document.querySelector('.font-source');
+                const bodyText = document.querySelector('.font-opensans');
+                
+                // Remove old font classes and add new ones
+                if (headerText) {
+                    headerText.className = headerText.className.replace(/font-\w+/, pairing.heading.family);
+                }
+                if (subheaderText) {
+                    subheaderText.className = subheaderText.className.replace(/font-\w+/, pairing.subheading.family);
+                }
+                if (bodyText) {
+                    bodyText.className = bodyText.className.replace(/font-\w+/, pairing.body.family);
+                }
+
+                // Update font name displays
+                const fontNameElements = document.querySelectorAll('[data-bind="currentFontPairing.heading"], [data-bind="currentFontPairing.subheading"], [data-bind="currentFontPairing.body"]');
+                fontNameElements.forEach((el, index) => {
+                    if (index === 0) el.textContent = pairing.heading.name;
+                    if (index === 1) el.textContent = pairing.subheading.name;
+                    if (index === 2) el.textContent = pairing.body.name;
+                });
+
+                updatePreviewText();
+            }
+
+            function updatePreviewText() {
+                const previewElements = document.querySelectorAll('[data-bind="previewText"]');
+                previewElements.forEach((el, index) => {
+                    if (index === 0) {
+                        // Header - use first part of text
+                        el.textContent = currentPreviewText.split(' ').slice(0, 5).join(' ');
+                    } else if (index === 1) {
+                        // Subheader - use second part
+                        el.textContent = currentPreviewText.length > 30 ? 
+                            currentPreviewText.substring(30) + ' with elegant grace' : 
+                            'over the lazy dog with elegant grace';
+                    } else {
+                        // Body - use full text or lorem ipsum
+                        el.textContent = currentPreviewText.length > 50 ? 
+                            currentPreviewText : 
+                            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';
+                    }
+                });
+            }
+
+            function updatePreview() {
+                updateFontPairing();
+            }
+
+            // Initialize when DOM is loaded
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>

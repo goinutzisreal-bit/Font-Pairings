@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FontPair - Beautiful Font Pairing Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'heading': ['Montserrat', 'sans-serif'],
+                        'body': ['Source Sans Pro', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2D3748',
+                        secondary: '#718096',
+                        accent: '#4299E1',
+                        border: '#E2E8F0',
+                        background: '#FAFAFA'
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Source+Sans+Pro:wght@300;400;500;600&family=Lora:wght@400;500;600&family=Open+Sans:wght@300;400;500;600&family=Poppins:wght@300;400;500;600&family=Roboto:wght@300;400;500&family=Inter:wght@300;400;500;600&family=Crimson+Text:wght@400;600&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-white min-h-screen">
+    <!-- @COMPONENT: Header [Simple header with title and subtitle] -->
+    <header class="text-center py-12 px-4">
+        <h1 class="text-4xl md:text-5xl font-heading font-semibold text-primary mb-4">FontPair</h1>
+        <p class="text-lg text-secondary font-body">Beautiful font pairing made simple</p>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <main class="max-w-4xl mx-auto px-4 pb-16">
+        <!-- @COMPONENT: ControlPanel [Generate button and custom text input] -->
+        <div class="flex flex-col md:flex-row gap-4 mb-12 items-center justify-center">
+            <button 
+                id="generateBtn" 
+                class="bg-accent hover:bg-blue-600 text-white px-8 py-3 rounded-lg font-medium transition-colors duration-200 shadow-md hover:shadow-lg"
+                data-event="click:generateNewPairing"
+                data-implementation="Should generate new random font pairing from curated list">
+                Generate
+            </button>
+            <div class="relative">
+                <input 
+                    type="text" 
+                    id="customText" 
+                    placeholder="Type your custom text here..."
+                    class="border-2 border-border focus:border-accent rounded-lg px-4 py-3 w-80 font-body text-primary focus:outline-none transition-colors duration-200"
+                    data-bind="userInput.text"
+                    data-implementation="Should update typography preview in real-time as user types">
+                <div class="absolute right-3 top-1/2 transform -translate-y-1/2 text-secondary">
+                    <!-- Edit icon placeholder -->
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: ControlPanel -->
+
+        <!-- @COMPONENT: FontPreview [Main typography showcase area] -->
+        <div class="bg-background rounded-2xl p-8 md:p-12 shadow-sm border border-border mb-8">
+            <!-- Primary Heading Level -->
+            <div class="mb-8 group">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-sm font-medium text-secondary uppercase tracking-wide">Heading</span>
+                    <span id="headingFontName" class="text-sm text-secondary font-body" data-bind="currentPairing.heading.name">Playfair Display</span>
+                </div>
+                <h1 id="headingPreview" 
+                    class="text-4xl md:text-6xl font-display font-semibold text-primary leading-tight break-words"
+                    data-bind="previewText || 'Beautiful Typography'"
+                    data-mock="true">
+                    Beautiful Typography
+                </h1>
+            </div>
+
+            <!-- Subheading Level -->
+            <div class="mb-8 group">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-sm font-medium text-secondary uppercase tracking-wide">Subheading</span>
+                    <span id="subheadingFontName" class="text-sm text-secondary font-body" data-bind="currentPairing.subheading.name">Montserrat</span>
+                </div>
+                <h2 id="subheadingPreview" 
+                    class="text-2xl md:text-3xl font-heading font-medium text-primary leading-relaxed break-words"
+                    data-bind="previewText || 'Creates perfect harmony'"
+                    data-mock="true">
+                    Creates perfect harmony
+                </h2>
+            </div>
+
+            <!-- Body Text Level -->
+            <div class="group">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-sm font-medium text-secondary uppercase tracking-wide">Body</span>
+                    <span id="bodyFontName" class="text-sm text-secondary font-body" data-bind="currentPairing.body.name">Source Sans Pro</span>
+                </div>
+                <p id="bodyPreview" 
+                   class="text-lg font-body text-primary leading-relaxed max-w-3xl break-words"
+                   data-bind="previewText || defaultBodyText"
+                   data-mock="true">
+                    Great typography is invisible. It serves the content and enhances the user experience without drawing attention to itself. The perfect font pairing creates a visual hierarchy that guides readers through your content naturally and effortlessly.
+                </p>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: FontPreview -->
+
+        <!-- @COMPONENT: FontDetails [Font information and categories] -->
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+            <div class="text-center p-6 bg-background rounded-xl border border-border">
+                <h3 class="font-heading font-semibold text-primary mb-2">Heading Font</h3>
+                <p id="headingFontDetails" class="text-secondary font-body text-sm" data-bind="currentPairing.heading.category">Serif • Display</p>
+                <p class="text-accent font-body text-sm mt-1 cursor-pointer hover:underline">View on Google Fonts</p>
+            </div>
+            <div class="text-center p-6 bg-background rounded-xl border border-border">
+                <h3 class="font-heading font-semibold text-primary mb-2">Subheading Font</h3>
+                <p id="subheadingFontDetails" class="text-secondary font-body text-sm" data-bind="currentPairing.subheading.category">Sans-serif • Geometric</p>
+                <p class="text-accent font-body text-sm mt-1 cursor-pointer hover:underline">View on Google Fonts</p>
+            </div>
+            <div class="text-center p-6 bg-background rounded-xl border border-border">
+                <h3 class="font-heading font-semibold text-primary mb-2">Body Font</h3>
+                <p id="bodyFontDetails" class="text-secondary font-body text-sm" data-bind="currentPairing.body.category">Sans-serif • Humanist</p>
+                <p class="text-accent font-body text-sm mt-1 cursor-pointer hover:underline">View on Google Fonts</p>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: FontDetails -->
+
+        <!-- @COMPONENT: AdditionalSamples [Show pairing in different contexts] -->
+        <div class="space-y-8">
+            <h2 class="text-2xl font-heading font-semibold text-primary text-center mb-8">See it in action</h2>
+            
+            <!-- Sample 1: Article Layout -->
+            <div class="bg-white rounded-xl border-2 border-border p-8 shadow-sm">
+                <h3 id="sampleHeading1" class="text-3xl font-display font-semibold text-primary mb-4" data-mock="true">The Art of Typography</h3>
+                <h4 id="sampleSubheading1" class="text-xl font-heading font-medium text-secondary mb-4" data-mock="true">Exploring the fundamentals of good design</h4>
+                <p id="sampleBody1" class="text-base font-body text-primary leading-relaxed" data-mock="true">
+                    Typography is more than just choosing fonts. It's about creating a visual language that communicates effectively with your audience. Good typography establishes hierarchy, improves readability, and enhances the overall user experience.
+                </p>
+            </div>
+
+            <!-- Sample 2: Card Layout -->
+            <div class="bg-white rounded-xl border-2 border-border p-8 shadow-sm">
+                <h3 id="sampleHeading2" class="text-2xl font-display font-semibold text-primary mb-3" data-mock="true">Design Principles</h3>
+                <h4 id="sampleSubheading2" class="text-lg font-heading font-medium text-secondary mb-3" data-mock="true">Creating visual harmony</h4>
+                <p id="sampleBody2" class="text-base font-body text-primary leading-relaxed" data-mock="true">
+                    Balance, contrast, and proportion work together to create designs that are both beautiful and functional.
+                </p>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: AdditionalSamples -->
+    </main>
+
+    <!-- @COMPONENT: Footer [Simple footer with attribution] -->
+    <footer class="text-center py-8 text-secondary font-body text-sm">
+        <p>Powered by Google Fonts • Inspired by great typography</p>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        (function() {
+            // @STATE: currentPairing:object with heading, subheading, body fonts
+            // @STATE: previewText:string = user input text
+            
+            // Curated font pairings based on typography principles
+            const fontPairings = [
+                {
+                    heading: { name: 'Playfair Display', family: 'Playfair Display', weight: '600', category: 'Serif • Display' },
+                    subheading: { name: 'Montserrat', family: 'Montserrat', weight: '500', category: 'Sans-serif • Geometric' },
+                    body: { name: 'Source Sans Pro', family: 'Source Sans Pro', weight: '400', category: 'Sans-serif • Humanist' }
+                },
+                {
+                    heading: { name: 'Lora', family: 'Lora', weight: '600', category: 'Serif • Transitional' },
+                    subheading: { name: 'Open Sans', family: 'Open Sans', weight: '600', category: 'Sans-serif • Humanist' },
+                    body: { name: 'Open Sans', family: 'Open Sans', weight: '400', category: 'Sans-serif • Humanist' }
+                },
+                {
+                    heading: { name: 'Poppins', family: 'Poppins', weight: '600', category: 'Sans-serif • Geometric' },
+                    subheading: { name: 'Poppins', family: 'Poppins', weight: '500', category: 'Sans-serif • Geometric' },
+                    body: { name: 'Roboto', family: 'Roboto', weight: '400', category: 'Sans-serif • Neo-grotesque' }
+                },
+                {
+                    heading: { name: 'Crimson Text', family: 'Crimson Text', weight: '600', category: 'Serif • Old Style' },
+                    subheading: { name: 'Inter', family: 'Inter', weight: '500', category: 'Sans-serif • Neo-grotesque' },
+                    body: { name: 'Inter', family: 'Inter', weight: '400', category: 'Sans-serif • Neo-grotesque' }
+                },
+                {
+                    heading: { name: 'Montserrat', family: 'Montserrat', weight: '600', category: 'Sans-serif • Geometric' },
+                    subheading: { name: 'Nunito', family: 'Nunito', weight: '500', category: 'Sans-serif • Rounded' },
+                    body: { name: 'Source Sans Pro', family: 'Source Sans Pro', weight: '400', category: 'Sans-serif • Humanist' }
+                }
+            ];
+
+            let currentPairingIndex = 0;
+            let customText = '';
+
+            // DOM elements
+            const generateBtn = document.getElementById('generateBtn');
+            const customTextInput = document.getElementById('customText');
+            const headingPreview = document.getElementById('headingPreview');
+            const subheadingPreview = document.getElementById('subheadingPreview');
+            const bodyPreview = document.getElementById('bodyPreview');
+            
+            // Font name displays
+            const headingFontName = document.getElementById('headingFontName');
+            const subheadingFontName = document.getElementById('subheadingFontName');
+            const bodyFontName = document.getElementById('bodyFontName');
+            
+            // Font details
+            const headingFontDetails = document.getElementById('headingFontDetails');
+            const subheadingFontDetails = document.getElementById('subheadingFontDetails');
+            const bodyFontDetails = document.getElementById('bodyFontDetails');
+
+            // Sample elements
+            const sampleElements = [
+                { heading: document.getElementById('sampleHeading1'), subheading: document.getElementById('sampleSubheading1'), body: document.getElementById('sampleBody1') },
+                { heading: document.getElementById('sampleHeading2'), subheading: document.getElementById('sampleSubheading2'), body: document.getElementById('sampleBody2') }
+            ];
+
+            function applyFontPairing(pairing) {
+                // Apply fonts to main preview
+                headingPreview.style.fontFamily = `"${pairing.heading.family}", serif`;
+                headingPreview.style.fontWeight = pairing.heading.weight;
+                
+                subheadingPreview.style.fontFamily = `"${pairing.subheading.family}", sans-serif`;
+                subheadingPreview.style.fontWeight = pairing.subheading.weight;
+                
+                bodyPreview.style.fontFamily = `"${pairing.body.family}", sans-serif`;
+                bodyPreview.style.fontWeight = pairing.body.weight;
+
+                // Update font names and details
+                headingFontName.textContent = pairing.heading.name;
+                subheadingFontName.textContent = pairing.subheading.name;
+                bodyFontName.textContent = pairing.body.name;
+                
+                headingFontDetails.textContent = pairing.heading.category;
+                subheadingFontDetails.textContent = pairing.subheading.category;
+                bodyFontDetails.textContent = pairing.body.category;
+
+                // Apply fonts to samples
+                sampleElements.forEach(sample => {
+                    sample.heading.style.fontFamily = `"${pairing.heading.family}", serif`;
+                    sample.heading.style.fontWeight = pairing.heading.weight;
+                    
+                    sample.subheading.style.fontFamily = `"${pairing.subheading.family}", sans-serif`;
+                    sample.subheading.style.fontWeight = pairing.subheading.weight;
+                    
+                    sample.body.style.fontFamily = `"${pairing.body.family}", sans-serif`;
+                    sample.body.style.fontWeight = pairing.body.weight;
+                });
+            }
+
+            function updatePreviewText() {
+                const text = customText || '';
+                if (text.trim()) {
+                    headingPreview.textContent = text;
+                    subheadingPreview.textContent = text;
+                    bodyPreview.textContent = text;
+                } else {
+                    // Reset to default text
+                    headingPreview.textContent = 'Beautiful Typography';
+                    subheadingPreview.textContent = 'Creates perfect harmony';
+                    bodyPreview.textContent = 'Great typography is invisible. It serves the content and enhances the user experience without drawing attention to itself. The perfect font pairing creates a visual hierarchy that guides readers through your content naturally and effortlessly.';
+                }
+            }
+
+            // Event listeners
+            generateBtn.addEventListener('click', function() {
+                // TODO: Implement smooth transition animations
+                currentPairingIndex = (currentPairingIndex + 1) % fontPairings.length;
+                applyFontPairing(fontPairings[currentPairingIndex]);
+            });
+
+            customTextInput.addEventListener('input', function(e) {
+                customText = e.target.value;
+                updatePreviewText();
+                // TODO: Implement debounced real-time preview updates
+            });
+
+            // Initialize with first pairing
+            applyFontPairing(fontPairings[currentPairingIndex]);
+
+            // TODO: Implement font loading management with Web Font Loader
+            // TODO: Add keyboard shortcuts (spacebar for generate, etc.)
+            // TODO: Add copy CSS functionality
+            // TODO: Add favorite/bookmark functionality
+            // TODO: Implement responsive font sizing
+        })();
+    </script>
+</body>
+</html>
