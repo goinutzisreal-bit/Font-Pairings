@@ -5,20 +5,44 @@ interface FontSuggestionsProps {
   onPairingSelect: (pairing: FontPairing) => void;
 }
 
-const getFontClass = (fontName: string) => {
-  const fontMap: Record<string, string> = {
-    "Inter": "font-inter",
-    "Playfair Display": "font-playfair",
-    "Source Sans Pro": "font-source",
-    "Lora": "font-lora",
-    "Montserrat": "font-montserrat",
-    "Open Sans": "font-opensans",
-    "Roboto": "font-roboto",
-    "Merriweather": "font-merriweather",
-    "Oswald": "font-oswald",
-    "Poppins": "font-poppins",
+// Dynamic font loading utility
+const loadGoogleFont = (fontName: string) => {
+  if (!fontName) return;
+  
+  const fontId = `font-${fontName.replace(/\s+/g, '-').toLowerCase()}`;
+  
+  // Check if font is already loaded
+  if (document.getElementById(fontId)) {
+    return;
+  }
+
+  try {
+    // Create font link element
+    const link = document.createElement('link');
+    link.id = fontId;
+    link.rel = 'stylesheet';
+    link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(fontName)}:wght@300;400;500;600;700&display=swap`;
+    
+    document.head.appendChild(link);
+  } catch (error) {
+    console.warn(`Failed to load font: ${fontName}`, error);
+  }
+};
+
+const getFontStyle = (fontName: string) => {
+  if (!fontName) {
+    return { fontFamily: 'inherit' };
+  }
+  
+  // Load the font dynamically
+  loadGoogleFont(fontName);
+  
+  // Determine fallback based on font name or category
+  const fallback = fontName.toLowerCase().includes('serif') && !fontName.toLowerCase().includes('sans') ? 'serif' : 'sans-serif';
+  
+  return {
+    fontFamily: `'${fontName}', ${fallback}`
   };
-  return fontMap[fontName] || "font-sans";
 };
 
 export default function FontSuggestions({ pairings, onPairingSelect }: FontSuggestionsProps) {
@@ -34,10 +58,10 @@ export default function FontSuggestions({ pairings, onPairingSelect }: FontSugge
             className="bg-dark-secondary rounded-xl p-6 border border-dark-tertiary hover:border-indigo-500 transition-all cursor-pointer group"
           >
             <div className="mb-4">
-              <h4 className={`${getFontClass(pairing.heading.name)} text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors`}>
+              <h4 className="text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors" style={getFontStyle(pairing.heading.name)}>
                 {pairing.name}
               </h4>
-              <p className={`${getFontClass(pairing.body.name)} text-base text-gray-300 mt-2`}>
+              <p className="text-base text-gray-300 mt-2" style={getFontStyle(pairing.body.name)}>
                 {pairing.description}
               </p>
             </div>

@@ -9,20 +9,44 @@ interface SavedPairingsTabProps {
   onClearAll: () => void;
 }
 
-const getFontClass = (fontName: string) => {
-  const fontMap: Record<string, string> = {
-    "Inter": "font-inter",
-    "Playfair Display": "font-playfair",
-    "Source Sans Pro": "font-source",
-    "Lora": "font-lora",
-    "Montserrat": "font-montserrat",
-    "Open Sans": "font-opensans",
-    "Roboto": "font-roboto",
-    "Merriweather": "font-merriweather",
-    "Oswald": "font-oswald",
-    "Poppins": "font-poppins",
+// Dynamic font loading utility
+const loadGoogleFont = (fontName: string) => {
+  if (!fontName) return;
+  
+  const fontId = `font-${fontName.replace(/\s+/g, '-').toLowerCase()}`;
+  
+  // Check if font is already loaded
+  if (document.getElementById(fontId)) {
+    return;
+  }
+
+  try {
+    // Create font link element
+    const link = document.createElement('link');
+    link.id = fontId;
+    link.rel = 'stylesheet';
+    link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(fontName)}:wght@300;400;500;600;700&display=swap`;
+    
+    document.head.appendChild(link);
+  } catch (error) {
+    console.warn(`Failed to load font: ${fontName}`, error);
+  }
+};
+
+const getFontStyle = (fontName: string) => {
+  if (!fontName) {
+    return { fontFamily: 'inherit' };
+  }
+  
+  // Load the font dynamically
+  loadGoogleFont(fontName);
+  
+  // Determine fallback based on font name or category
+  const fallback = fontName.toLowerCase().includes('serif') && !fontName.toLowerCase().includes('sans') ? 'serif' : 'sans-serif';
+  
+  return {
+    fontFamily: `'${fontName}', ${fallback}`
   };
-  return fontMap[fontName] || "font-sans";
 };
 
 export default function SavedPairingsTab({
@@ -76,13 +100,13 @@ export default function SavedPairingsTab({
               onClick={() => onSelectPairing(savedPairing)}
               className="cursor-pointer mb-4"
             >
-              <h4 className={`${getFontClass(savedPairing.pairing.heading.name)} text-xl font-bold text-white group-hover:text-indigo-400 transition-colors mb-2`}>
+              <h4 className="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors mb-2" style={getFontStyle(savedPairing.pairing.heading.name)}>
                 {savedPairing.customText.heading || savedPairing.pairing.name}
               </h4>
-              <p className={`${getFontClass(savedPairing.pairing.subheading.name)} text-sm text-gray-300 mb-2`}>
+              <p className="text-sm text-gray-300 mb-2" style={getFontStyle(savedPairing.pairing.subheading.name)}>
                 {savedPairing.customText.subheading}
               </p>
-              <p className={`${getFontClass(savedPairing.pairing.body.name)} text-xs text-gray-400`}>
+              <p className="text-xs text-gray-400" style={getFontStyle(savedPairing.pairing.body.name)}>
                 {savedPairing.customText.body.substring(0, 80)}...
               </p>
             </div>

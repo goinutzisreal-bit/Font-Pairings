@@ -11,20 +11,44 @@ interface TypographyPreviewProps {
   onSavePairing: () => void;
 }
 
-const getFontClass = (fontName: string) => {
-  const fontMap: Record<string, string> = {
-    "Inter": "font-inter",
-    "Playfair Display": "font-playfair",
-    "Source Sans Pro": "font-source",
-    "Lora": "font-lora",
-    "Montserrat": "font-montserrat",
-    "Open Sans": "font-opensans",
-    "Roboto": "font-roboto",
-    "Merriweather": "font-merriweather",
-    "Oswald": "font-oswald",
-    "Poppins": "font-poppins",
+// Dynamic font loading utility
+const loadGoogleFont = (fontName: string) => {
+  if (!fontName) return;
+  
+  const fontId = `font-${fontName.replace(/\s+/g, '-').toLowerCase()}`;
+  
+  // Check if font is already loaded
+  if (document.getElementById(fontId)) {
+    return;
+  }
+
+  try {
+    // Create font link element
+    const link = document.createElement('link');
+    link.id = fontId;
+    link.rel = 'stylesheet';
+    link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(fontName)}:wght@300;400;500;600;700&display=swap`;
+    
+    document.head.appendChild(link);
+  } catch (error) {
+    console.warn(`Failed to load font: ${fontName}`, error);
+  }
+};
+
+const getFontStyle = (fontName: string) => {
+  if (!fontName) {
+    return { fontFamily: 'inherit' };
+  }
+  
+  // Load the font dynamically
+  loadGoogleFont(fontName);
+  
+  // Determine fallback based on font name or category
+  const fallback = fontName.toLowerCase().includes('serif') && !fontName.toLowerCase().includes('sans') ? 'serif' : 'sans-serif';
+  
+  return {
+    fontFamily: `'${fontName}', ${fallback}`
   };
-  return fontMap[fontName] || "font-sans";
 };
 
 export default function TypographyPreview({ pairing, headingText, subheadingText, bodyText, onSavePairing }: TypographyPreviewProps) {
@@ -107,7 +131,7 @@ export default function TypographyPreview({ pairing, headingText, subheadingText
               </button>
             </div>
           </div>
-          <h1 className={`${getFontClass(pairing.heading.name)} text-4xl md:text-6xl font-bold text-white leading-tight`}>
+          <h1 className="text-4xl md:text-6xl font-bold text-white leading-tight" style={getFontStyle(pairing.heading.name)}>
             {headingText}
           </h1>
         </div>
@@ -136,7 +160,7 @@ export default function TypographyPreview({ pairing, headingText, subheadingText
               </button>
             </div>
           </div>
-          <h2 className={`${getFontClass(pairing.subheading.name)} text-2xl md:text-3xl font-semibold text-gray-200 leading-relaxed`}>
+          <h2 className="text-2xl md:text-3xl font-semibold text-gray-200 leading-relaxed" style={getFontStyle(pairing.subheading.name)}>
             {subheadingText}
           </h2>
         </div>
@@ -165,7 +189,7 @@ export default function TypographyPreview({ pairing, headingText, subheadingText
               </button>
             </div>
           </div>
-          <p className={`${getFontClass(pairing.body.name)} text-lg text-gray-300 leading-relaxed max-w-4xl`}>
+          <p className="text-lg text-gray-300 leading-relaxed max-w-4xl" style={getFontStyle(pairing.body.name)}>
             {bodyText}
           </p>
         </div>
